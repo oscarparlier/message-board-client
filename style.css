@@ -88,3 +88,33 @@ button {
 button:hover {
   background-color: #0055aa;
 }
+
+/* Mode sombre */
+body.sombre {
+  background-color: #1a1a2e;
+  color: #eee;
+}
+
+body.sombre header {
+  background-color: #0f0f1a;
+}
+
+body.sombre section {
+  background-color: #16213e;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+body.sombre h2 {
+  color: #aac4ff;
+}
+
+body.sombre textarea,
+body.sombre input {
+  background-color: #0f0f1a;
+  color: #eee;
+  border-color: #444;
+}
+
+body.sombre #liste-messages li {
+  border-bottom: 1px solid #333;
+}
