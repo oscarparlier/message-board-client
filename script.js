@@ -1,96 +1,46 @@
-// test
-function fact(n) {
-  if (n <= 1) return 1;
-  return n * fact(n - 1);
-}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Message Board</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <header>
+      <h1>Message Board</h1>
+      <p>Bienvenue sur le tableau de messages de CentraleSupélec</p>
+      <button id="bouton-theme">Mode sombre</button>
+    </header>
 
-function applique(f, tab) {
-  var resultat = [];
-  for (var i = 0; i < tab.length; i++) {
-    resultat.push(f(tab[i]));
-  }
-  return resultat;
-}
+    <main>
+      <section id="config">
+        <h2>Serveur</h2>
+        <label for="server-url">Adresse du micro-service :</label>
+        <input type="text" id="server-url" value="https://81daf9a0-6366-46a4-9e6c-732b568b8c37-00-21ap6fly73uh6.worf.replit.dev:8080" />
+        <button id="bouton-connect">Connecter</button>
+      </section>
 
-console.log("Factorielle de 6 :", fact(6));
-console.log(
-  "Factorielle de [1,2,3,4,5,6] :",
-  applique(fact, [1, 2, 3, 4, 5, 6]),
-);
-console.log(
-  "Fonction anonyme +1 sur [1,2,3,4,5,6] :",
-  applique(
-    function (n) {
-      return n + 1;
-    },
-    [1, 2, 3, 4, 5, 6],
-  ),
-);
+      <section id="messages">
+        <h2>Messages</h2>
+        <ul id="liste-messages">
+          <li>Bonjour tout le monde !</li>
+          <li>Bienvenue sur ce message board.</li>
+          <li>N'hésitez pas à poster un message.</li>
+          <li>Les chats sont formidables.</li>
+          <li>Hello World !</li>
+        </ul>
+      </section>
 
-var SERVER_URL =
-  "https://81daf9a0-6366-46a4-9e6c-732b568b8c37-00-21ap6fly73uh6.worf.replit.dev:8080";
-
-function update(tableau) {
-  var liste = document.getElementById("liste-messages");
-  liste.innerHTML = "";
-  for (var i = 0; i < tableau.length; i++) {
-    var li = document.createElement("li");
-    li.textContent =
-      tableau[i].pseudo + " (" + tableau[i].date + ") : " + tableau[i].msg;
-    liste.appendChild(li);
-  }
-}
-
-// charger message depuis serveur
-function chargerMessages() {
-  fetch(SERVER_URL + "/msg/getAll")
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      update(data);
-    });
-}
-
-chargerMessages();
-
-// poster message
-document
-  .getElementById("bouton-envoyer")
-  .addEventListener("click", function () {
-    var texte = document.getElementById("message").value;
-    var pseudo = document.getElementById("pseudo").value;
-
-    if (texte.trim() === "" || pseudo.trim() === "") {
-      alert("Merci de remplir votre pseudo et votre message !");
-      return;
-    }
-
-    // On encode le message et le pseudo pour l'URL
-    var contenu = encodeURIComponent(pseudo + " : " + texte);
-
-    fetch(SERVER_URL + "/msg/post/" + contenu)
-      .then(function (response) {
-        return response.json();
-      })
-      .then(function (data) {
-        if (data.code === 0) {
-          document.getElementById("message").value = "";
-          chargerMessages(); // on recharge la liste
-        }
-      });
-  });
-
-// mode sombre ou clair
-var modeSombre = false;
-
-document.getElementById("bouton-theme").addEventListener("click", function () {
-  modeSombre = !modeSombre;
-  if (modeSombre) {
-    document.body.classList.add("sombre");
-    document.getElementById("bouton-theme").textContent = "Mode clair";
-  } else {
-    document.body.classList.remove("sombre");
-    document.getElementById("bouton-theme").textContent = "Mode sombre";
-  }
-});
+      <section id="poster">
+        <h2>Poster un message</h2>
+        <label for="pseudo">Votre pseudo :</label>
+        <input type="text" id="pseudo" placeholder="Entre ton pseudo..." />
+        <label for="message">Votre message :</label>
+        <textarea id="message" placeholder="Écrit ton message ici..."></textarea>
+        <button id="bouton-envoyer">Envoyer</button>
+      </section>
+    </main>
+  </body>
+  <script src="script.js"></script>
+</html>
