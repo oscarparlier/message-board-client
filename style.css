@@ -1,0 +1,90 @@
+/* Général */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+/* Bandeau de titre */
+header {
+  background-color: #003366;
+  color: white;
+  padding: 20px 40px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+header p {
+  margin: 5px 0 0 0;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+/* Contenu principal */
+main {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Sections */
+section {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #003366;
+  margin-top: 0;
+}
+
+/* Liste de messages */
+#liste-messages {
+  list-style: none;
+  padding: 0;
+}
+
+#liste-messages li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+#liste-messages li:last-child {
+  border-bottom: none;
+}
+
+/* Zone de saisie */
+textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+/* Bouton */
+button {
+  margin-top: 10px;
+  padding: 10px 25px;
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0055aa;
+}
