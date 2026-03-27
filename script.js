@@ -1,46 +1,97 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Message Board</title>
-    <link href="style.css" rel="stylesheet" type="text/css" />
-  </head>
-  <body>
-    <header>
-      <h1>Message Board</h1>
-      <p>Bienvenue sur le tableau de messages de CentraleSupélec</p>
-      <button id="bouton-theme">Mode sombre</button>
-    </header>
+// on calcule la fact de n
+function fact(n) {
+  if (n <= 1) return 1;
+  return n * fact(n - 1);
+}
 
-    <main>
-      <section id="config">
-        <h2>Serveur</h2>
-        <label for="server-url">Adresse du micro-service :</label>
-        <input type="text" id="server-url" value="https://81daf9a0-6366-46a4-9e6c-732b568b8c37-00-21ap6fly73uh6.worf.replit.dev:8080" />
-        <button id="bouton-connect">Connecter</button>
-      </section>
+// on applique fact à chaque élément du tableau
+function applique(f, tab) {
+  var resultat = [];
+  for (var i = 0; i < tab.length; i++) {
+    resultat.push(f(tab[i]));
+  }
+  return resultat;
+}
 
-      <section id="messages">
-        <h2>Messages</h2>
-        <ul id="liste-messages">
-          <li>Bonjour tout le monde !</li>
-          <li>Bienvenue sur ce message board.</li>
-          <li>N'hésitez pas à poster un message.</li>
-          <li>Les chats sont formidables.</li>
-          <li>Hello World !</li>
-        </ul>
-      </section>
+console.log("fact(6) =", fact(6));
+console.log("applique(fact, [1..6]) =", applique(fact, [1, 2, 3, 4, 5, 6]));
+console.log("applique(n+1, [1..6]) =", applique(function(n) { return n + 1; }, [1, 2, 3, 4, 5, 6]));
 
-      <section id="poster">
-        <h2>Poster un message</h2>
-        <label for="pseudo">Votre pseudo :</label>
-        <input type="text" id="pseudo" placeholder="Entre ton pseudo..." />
-        <label for="message">Votre message :</label>
-        <textarea id="message" placeholder="Écrit ton message ici..."></textarea>
-        <button id="bouton-envoyer">Envoyer</button>
-      </section>
-    </main>
-  </body>
-  <script src="script.js"></script>
-</html>
+// URL du serveur (modifiable via l'interface)
+var serverUrl = document.getElementById("server-url")
+  ? document.getElementById("server-url").value
+  : "";
+
+// Charger les messages depuis le serveur
+function chargerMessages() {
+  if (!serverUrl) return;
+  fetch(serverUrl + "/messages")
+    .then(function(response) {
+      if (!response.ok) throw new Error("Erreur réseau : " + response.status);
+      return response.json();
+    })
+    .then(function(messages) {
+      var liste = document.getElementById("liste-messages");
+      liste.innerHTML = "";
+      messages.forEach(function(msg) {
+        var li = document.createElement("li");
+        li.textContent = (msg.pseudo ? msg.pseudo + " : " : "") + msg.contenu;
+        liste.appendChild(li);
+      });
+    })
+    .catch(function(err) {
+      console.warn("Impossible de charger les messages :", err.message);
+    });
+}
+
+// Connexion au serveur
+var boutonConnect = document.getElementById("bouton-connect");
+if (boutonConnect) {
+  boutonConnect.addEventListener("click", function() {
+    serverUrl = document.getElementById("server-url").value.trim();
+    chargerMessages();
+  });
+}
+
+// Envoi d'un message
+var boutonEnvoyer = document.getElementById("bouton-envoyer");
+if (boutonEnvoyer) {
+  boutonEnvoyer.addEventListener("click", function() {
+    var pseudo = document.getElementById("pseudo").value.trim();
+    var contenu = document.getElementById("message").value.trim();
+    if (!contenu) return;
+
+    if (serverUrl) {
+      fetch(serverUrl + "/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pseudo: pseudo, contenu: contenu })
+      })
+        .then(function(response) {
+          if (!response.ok) throw new Error("Erreur réseau : " + response.status);
+          document.getElementById("message").value = "";
+          chargerMessages();
+        })
+        .catch(function(err) {
+          console.warn("Impossible d'envoyer le message :", err.message);
+        });
+    } else {
+      var liste = document.getElementById("liste-messages");
+      var li = document.createElement("li");
+      li.textContent = (pseudo ? pseudo + " : " : "") + contenu;
+      liste.appendChild(li);
+      document.getElementById("message").value = "";
+    }
+  });
+}
+
+// Basculer le mode sombre
+var boutonTheme = document.getElementById("bouton-theme");
+if (boutonTheme) {
+  boutonTheme.addEventListener("click", function() {
+    document.body.classList.toggle("dark");
+    boutonTheme.textContent = document.body.classList.contains("dark")
+      ? "Mode clair"
+      : "Mode sombre";
+  });
+}
